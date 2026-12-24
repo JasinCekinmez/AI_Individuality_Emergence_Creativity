@@ -80,7 +80,7 @@ const CALLOUTS = {
   ],
 };
 
-// Hover card: model, title, and on the opening maps a summary plus an image, a file, or a quote from the run.
+// Hover card: model, title, and on the opening maps a summary plus an image or a file from the run.
 function fillTip(tip, [, , model, group, , title, summary, media]) {
   const add = (tag, text, cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
   const parts = [add("p", `${MODELS[model]} · ${group ? "in a group of four" : "alone"}`, "who"), add("b", title)];
@@ -89,9 +89,9 @@ function fillTip(tip, [, , model, group, , title, summary, media]) {
     const img = Object.assign(new Image(440, 275), { src: `img/runs/${media}.webp`, alt: "An image from this run" });
     parts.unshift(img);
   } else if (media) {
-    const [kind, source, text] = media;
-    const box = add("div", "", kind);
-    box.append(add("span", source), add(kind === "file" ? "pre" : "q", text));
+    const [name, text] = media;
+    const box = add("div", "", "file");
+    box.append(add("span", name), add("pre", text));
     box.lastChild.dir = "auto";
     parts.unshift(box);
   }
