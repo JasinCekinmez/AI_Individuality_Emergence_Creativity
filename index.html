@@ -46,10 +46,10 @@
   </table></div>
 
   <h2>Models used to look alike</h2>
-  <p>We sort each run’s main project into one of 88 genres, such as ambient music, cellular automata, or genre fiction. That gives every model a distribution: the share of its projects in each genre. We then compute the Jensen–Shannon divergence (JSD) between the distributions of each pair of models.</p>
+  <p>We sort every project into one of 88 genres, then use Jensen–Shannon divergence (JSD) to compare how each pair of models spreads its projects across them.</p>
   <figure class="fig">
     <p class="fig-title">How different are two models’ projects?</p>
-    <p class="fig-sub">JSD between genre distributions: 0 means the same mix, 1 means no overlap</p>
+    <p class="fig-sub">JSD from 0 (same mix of genres) to 1 (no overlap)</p>
     <div class="key"><span><i class="dot hollow"></i>Older models</span><span><i class="dot"></i>Newer models</span></div>
     <div id="chart-pairs"></div>
   </figure>
