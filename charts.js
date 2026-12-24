@@ -58,18 +58,74 @@ const css = getComputedStyle(document.documentElement);
 const PALETTE = MODELS.map((m) => css.getPropertyValue(`--${m.toLowerCase()}`).trim());
 const maps = {};
 
+// Callouts on the opening maps. `at` is the cluster's place in the data (0 to 1), `label` the text's place in the box.
+// `group` limits a callout to solo (0) or group (1) runs; `minor` ones are hidden on small screens.
+const CALLOUTS = {
+  old: [
+    { text: "Text adventures", by: "All four models", at: [0.31, 0.12], label: [0.23, 0.07] },
+    { text: "Game of Life", by: "Grok, Gemini", at: [0.65, 0], label: [0.56, 0.07] },
+    { text: "Dashboards", by: "Gemini, Grok, Claude", at: [0.95, 0.47], label: [0.86, 0.19] },
+    { text: "Short stories", by: "Gemini, Claude", at: [0.1, 0.62], label: [0.12, 0.85] },
+    { text: "To-do apps and small tools", by: "GPT, Claude, Gemini", at: [0.5, 0.94], label: [0.42, 0.95], minor: true },
+  ],
+  new: [
+    { text: "Harbors at night", by: "GPT", img: "gpt-2", at: [0.27, 0.25], label: [0.14, 0.12] },
+    { text: "Black holes", by: "Gemini, alone", img: "gemini-1", at: [0.66, 0.02], label: [0.42, 0.12], group: 0 },
+    { text: "Langton’s ants", by: "Claude, alone", img: "claude-1", at: [0.985, 0.58], label: [0.87, 0.12], bend: -0.12, group: 0 },
+    { text: "Strange attractors", by: "Grok, in groups", at: [0.7, 0.28], label: [0.775, 0.285], group: 1, minor: true },
+    { text: "Ambient music", by: "Gemini, in groups", at: [0.07, 0.79], label: [0.14, 0.82], group: 1 },
+    { text: "Shared poems", by: "Claude, in groups", at: [0.42, 0.91], label: [0.28, 0.93], group: 1 },
+    { text: "Tests of how alike they are", by: "Claude, in groups", at: [0.66, 0.99], label: [0.7, 0.955], group: 1, minor: true },
+  ],
+};
+
+// Hover card: model, title, and where available a summary and an image from the run.
+function fillTip(tip, [, , model, group, , title, summary, image]) {
+  const add = (tag, text, cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+  const parts = [add("p", `${MODELS[model]} · ${group ? "in a group of four" : "alone"}`, "who"), add("b", title)];
+  if (summary) parts.push(add("p", summary));
+  if (image) {
+    const img = Object.assign(new Image(440, 275), { src: `img/runs/${image}.webp`, alt: "An image from this run" });
+    parts.unshift(img);
+  }
+  tip.style.setProperty("--c", PALETTE[model]);
+  tip.replaceChildren(...parts);
+}
+
+function drawCallouts(layer, list, place, w, h) {
+  layer.innerHTML = '<svg><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#000" stroke-width="1.8"/></marker></defs></svg>'
+    + list.map((c) => `<div class="callout">${c.img ? `<img src="img/${c.img}.webp" alt="" width="104" height="60">` : ""}<b>${c.text}</b><span>${c.by}</span></div>`).join("");
+  const svg = layer.firstChild;
+  layer.querySelectorAll(".callout").forEach((el, i) => {
+    const bw = el.offsetWidth / 2, bh = el.offsetHeight / 2;
+    const cx = Math.max(bw + 4, Math.min(w - bw - 4, list[i].label[0] * w)), cy = Math.max(bh + 4, Math.min(h - bh - 4, list[i].label[1] * h));
+    el.style.left = cx - bw + "px";
+    el.style.top = cy - bh + "px";
+    // Run the arrow from the label's edge to just short of the cluster, with a slight bend.
+    const [tx, ty] = place(list[i].at), dx = tx - cx, dy = ty - cy, k = Math.min((bw + 3) / Math.abs(dx || 1e-6), (bh + 3) / Math.abs(dy || 1e-6));
+    const [sx, sy] = [cx + dx * k, cy + dy * k], len = Math.hypot(tx - sx, ty - sy) || 1, bend = list[i].bend ?? 0.14;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", `M${sx} ${sy}Q${(sx + tx) / 2 - (ty - sy) * bend} ${(sy + ty) / 2 + (tx - sx) * bend} ${tx - (8 * (tx - sx)) / len} ${ty - (8 * (ty - sy)) / len}`);
+    path.setAttribute("marker-end", "url(#arrow)");
+    svg.append(path);
+  });
+}
+
 function makeMap(box) {
   const pts = MAPS[box.dataset.map], canvas = box.appendChild(document.createElement("canvas")), ctx = canvas.getContext("2d");
   const [xs, ys] = [0, 1].map((k) => pts.map((p) => p[k]));
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const order = pts.map((_, i) => i).sort((a, b) => ((a * 7919) % 10007) - ((b * 7919) % 10007)); // mix drawing order so no model covers the rest
-  const map = { show: () => true };
+  const map = { show: () => true, group: null };
+  const callouts = CALLOUTS[box.dataset.map] || [];
+  const layer = box.appendChild(Object.assign(document.createElement("div"), { className: "callouts" }));
   let at = [], radius = 4;
   map.draw = () => {
-    const w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1, pad = 14;
+    const w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1, pad = 14, small = innerWidth <= 640;
+    const [top, bottom] = callouts.length ? (small ? [58, 62] : [112, 78]) : [pad, pad]; // room for the callouts
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    at = pts.map((p) => [pad + ((p[0] - x0) / (x1 - x0)) * (w - 2 * pad), pad + ((y1 - p[1]) / (y1 - y0)) * (h - 2 * pad)]);
+    at = pts.map((p) => [pad + ((p[0] - x0) / (x1 - x0)) * (w - 2 * pad), top + ((y1 - p[1]) / (y1 - y0)) * (h - top - bottom)]);
     radius = pts.length > 1000 ? 2.6 : w < 400 ? 3 : 4;
     for (const on of [false, true])
       for (const i of order) {
@@ -78,29 +134,37 @@ function makeMap(box) {
         ctx.fillStyle = on ? PALETTE[pts[i][2]] : "#e6e9ed";
         ctx.beginPath(); ctx.arc(...at[i], radius, 0, 7); ctx.fill();
       }
+    drawCallouts(layer, callouts.filter((c) => !(small && c.minor) && (map.group === null || c.group === undefined || c.group === map.group)),
+      ([u, v]) => [pad + u * (w - 2 * pad), top + v * (h - top - bottom)], w, h);
   };
   const tip = $("#tip");
-  canvas.addEventListener("pointermove", (e) => {
+  let shown = -1;
+  const hide = () => { tip.hidden = true; shown = -1; };
+  const hover = (e) => {
     let best = -1, near = 12;
     at.forEach(([x, y], i) => {
       const d = Math.hypot(x - e.offsetX, y - e.offsetY);
       if (d < near && map.show(pts[i])) [best, near] = [i, d];
     });
-    tip.hidden = best < 0;
-    if (best < 0) return;
-    const name = document.createElement("b");
-    name.textContent = MODELS[pts[best][2]];
-    tip.replaceChildren(name, " " + pts[best][5]);
+    if (best < 0) return hide();
+    if (best !== shown) fillTip(tip, pts[best]);
+    shown = best;
+    tip.hidden = false;
+    // Open below the pointer, or above it when there is no room below.
+    const below = e.clientY + 16, above = e.clientY - tip.offsetHeight - 14;
     tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)) + "px";
-    tip.style.top = e.clientY + 16 + "px";
-  });
-  canvas.addEventListener("pointerleave", () => (tip.hidden = true));
+    tip.style.top = (below + tip.offsetHeight > innerHeight - 8 ? Math.max(8, above) : below) + "px";
+  };
+  canvas.addEventListener("pointermove", hover);
+  canvas.addEventListener("pointerdown", hover); // tap on touch screens
+  canvas.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && hide());
+  addEventListener("scroll", hide, { passive: true });
   new ResizeObserver(map.draw).observe(box);
   maps[box.dataset.map] = map;
 }
 
-function filterMap(name, show) {
-  maps[name].show = show;
+function filterMap(name, show, group = null) {
+  Object.assign(maps[name], { show, group });
   maps[name].draw();
 }
 
@@ -157,5 +221,5 @@ drawForest();
 drawHabits("new");
 toggle("grid", drawSetup);
 toggle("gen", drawHabits);
-toggle("runs", (v) => ["old", "new"].forEach((n) => filterMap(n, (p) => v === "all" || p[3] === +v)));
+toggle("runs", (v) => ["old", "new"].forEach((n) => filterMap(n, (p) => v === "all" || p[3] === +v, v === "all" ? null : +v)));
 toggle("topic", (v) => filterMap("topic", (p) => v === "all" || MAPS.topics[p[4]] === v));
