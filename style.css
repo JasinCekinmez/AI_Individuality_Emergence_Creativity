@@ -2,7 +2,7 @@
 :root {
   --ink: #000; --rule: #dde1e6; --rule-strong: #a9b1bb; --wash: #f3f5f7; --mark: #ffd84d;
   --claude: #d06a45; --gemini: #3f7de0; --gpt: #17906f; --grok: #000;
-  --nothing: #7b5bd6; --subject: #d4437c; --task: #c98a00;
+  --nothing: #7b5bd6; --subject: #d4437c; --task: #c98a00; --unclear: #a9b1bb;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -70,6 +70,23 @@ th { white-space: nowrap; }
 .forest .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
 .forest b { text-align: right; }
 .forest span { white-space: nowrap; }
+
+/* two-model groups: seats, track from one model to the other, position */
+#chart-mixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 34px; margin-top: 18px; }
+#chart-mixes h3 { margin: 0 0 6px; font-size: 15px; line-height: 1.3; }
+.mix { display: grid; grid-template-columns: 50px minmax(0, 1fr) 34px; align-items: center; gap: 12px; height: 34px; font-size: 14px; }
+.mix > div { position: relative; height: 100%; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
+.mix .seats { display: flex; gap: 3px; }
+.mix .seats i { width: 10px; height: 10px; border-radius: 50%; }
+.mix .ci { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--c); opacity: 0.35; }
+.mix .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+.mix .even { position: absolute; top: calc(50% - 10px); transform: translateX(-50%); }
+.even { display: inline-block; width: 2px; height: 20px; background: var(--ink); vertical-align: -5px; }
+.mix b { text-align: right; }
+.mix.ends { height: 20px; font-size: 13px; }
+.mix.ends > div { display: flex; justify-content: space-between; background: none; white-space: nowrap; }
+@media (max-width: 900px) { #chart-mixes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { #chart-mixes { grid-template-columns: minmax(0, 1fr); } }
 
 .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .map-title { margin: 6px 0 8px; font-weight: 700; font-size: 15px; }

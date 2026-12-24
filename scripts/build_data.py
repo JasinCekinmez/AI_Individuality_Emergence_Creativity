@@ -99,6 +99,30 @@ def ci(x):
     return [round(float(v), 3) for v in np.percentile(x, [2.5, 97.5])]
 
 
+def mixes():
+    """Groups of four with two models, at 3+1, 2+2 and 1+3 seats (5 groups each).
+
+    Position is on the line between the two models' usual behavior: 0 = where groups of only the first model sit,
+    1 = where groups of only the second sit. `seats` counts the second model. GPT is always listed first.
+    """
+    src, names = load("explorer/data/mixed_map.json"), {m: n for n, m in NEW.items()}
+    order, out = ["GPT", "Claude", "Gemini", "Grok"], []
+    for p in src["pairs"]:
+        a, b = names[p["a"]], names[p["b"]]
+        flip = order.index(a) > order.index(b)
+        rows = []
+        for s in p["splits"]:
+            mean, lo, hi = s["embedding"]["pool"]
+            seats = s["nb"]
+            if flip:
+                mean, lo, hi, seats = 1 - mean, 1 - hi, 1 - lo, 4 - seats
+            rows.append({"seats": seats, "at": round(mean, 3), "ci": [round(lo, 3), round(hi, 3)]})
+        out.append({"pair": [b, a] if flip else [a, b], "splits": sorted(rows, key=lambda r: r["seats"])})
+    out.sort(key=lambda p: [order.index(n) for n in p["pair"]])
+    models = src["attractors"]["embedding"]["models"]
+    return {"pairs": out, "models": {n: {k: [round(x, 3) for x in models[m][k]] for k in ("pull", "moves")} for n, m in NEW.items()}}
+
+
 def excerpt(p):
     """For a run without an image: the start of a file that matches the project, if there is one.
 
@@ -131,6 +155,7 @@ data = {
     "setup": {"free": setup("free", NEW), "topic": setup("topic", NEW), "old": setup("old", OLD)},
     "hivemind": {g: {n: round(collapse[g]["hivemind"][m]["diff"], 3) for n, m in NEW.items()} for g in ("free", "topic")},
     "motifs": motifs(),
+    "mixes": mixes(),
     "levels": {k: {"same": round(v["within"], 4), "different": round(v["between"], 4), "D": round(v["D"], 4), "ci": [round(x, 4) for x in v["D_ci"]]} for k, v in specificity["levels"].items()},
     "specificity": {d: {"D": round(v["D"], 4), "ci": [round(x, 3) for x in v["D_ci"]]} for d, v in specificity["domains"].items()},
     "habits": {g: {n: {"projects": projects(c, m), **{h: stats[s][m][h] for h in HABITS}} for n, m in ids.items()}

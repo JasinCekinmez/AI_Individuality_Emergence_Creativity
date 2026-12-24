@@ -72,6 +72,17 @@
   <p>Every pair of models has moved apart. But left alone, most newer models keep returning to one idea: Claude simulated Langton’s ant in <span data-v="m-Claude"></span> solo runs, Gemini rendered black holes in <span data-v="m-Gemini"></span>, and GPT made harbors, lighthouses, or the sea in <span data-v="m-GPT"></span>.</p>
   <p>In groups of four, the ants disappear (<span data-v="g-Claude"></span> agents), the black holes nearly do (<span data-v="g-Gemini"></span>), and the harbors become less common (<span data-v="g-GPT"></span>). Grok is the exception: it was already the most varied when alone. With an assigned topic, working in a group makes little difference.</p>
 
+  <h2>When models mix, GPT sets the tone</h2>
+  <p>So far, every group was four copies of one model. We also mixed models: every pair of newer models shared a group with three seats to one, two to two, and one to three, five groups each, all with no instruction, in English, for 10 minutes. If nobody influenced anybody, a group’s behavior would simply follow its seats.</p>
+  <p>It does not. Agents working alongside GPT move <span data-v="pull-GPT"></span> of the way toward GPT’s usual behavior, while GPT moves only <span data-v="moves-GPT"></span> of the way toward theirs. Even a single GPT among three Geminis leaves the group closer to GPT than to Gemini.</p>
+  <figure class="fig wide">
+    <p class="fig-title">Groups with GPT lean toward GPT</p>
+    <p class="fig-sub">Where a mixed group’s average behavior lands between its two models. 0 is how the first model behaves in a group of its own copies, 1 is the second.</p>
+    <div class="key"><span><i class="even"></i>Expected from seats alone</span><span><i class="dot"></i>Actual, colored by the model it leans toward</span><span style="--c:var(--unclear)"><i class="dot"></i>No clear lean</span></div>
+    <div id="chart-mixes"></div>
+    <figcaption>Small dots show the four seats. Lines show 95% confidence intervals over groups. Positions compare embeddings of a blind judge’s summary of each agent’s behavior. Using the judge’s numeric scores instead, GPT still outpulls Claude and Gemini, but not Grok.</figcaption>
+  </figure>
+
   <h2>Narrowing the task does not erase model differences</h2>
   <p>We gave agents no instruction, a subject (“Spend your time on music”), or a specific task (“Make a painting”). As instructions become more specific, projects become more similar overall. One might expect this to make model identity less important. Instead, the relative distinction between models remains remarkably stable.</p>
   <p>Even when models are told what to create, they retain their own characteristic ways of creating it.</p>

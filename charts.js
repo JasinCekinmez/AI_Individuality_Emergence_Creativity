@@ -43,6 +43,23 @@ function drawSolo() {
   }).join("");
 }
 
+// Two-model groups: where each group lands between the two models' usual behavior, against its share of seats.
+function drawMixes() {
+  $("#chart-mixes").innerHTML = RESULTS.mixes.pairs
+    .map(({ pair: [a, b], splits }) => {
+      const rows = splits.map(({ seats, at, ci }) => {
+        const even = seats / 4;
+        const c = ci[1] < even ? color(a) : ci[0] > even ? color(b) : "var(--unclear)"; // the model the group is pulled toward
+        const dots = [0, 1, 2, 3].map((i) => `<i style="background:${color(i < 4 - seats ? a : b)}"></i>`).join("");
+        const label = `${4 - seats} ${a} and ${seats} ${b}: ${at.toFixed(2)}, 95% CI ${ci[0].toFixed(2)} to ${ci[1].toFixed(2)}, seat share ${even.toFixed(2)}`;
+        return `<div class="mix" style="--c:${c}" role="img" aria-label="${label}" title="${label}"><span class="seats">${dots}</span><div>
+          <i class="even" style="left:${100 * even}%"></i><i class="ci" style="left:${100 * ci[0]}%;width:${100 * (ci[1] - ci[0])}%"></i><i class="dot" style="left:${100 * at}%"></i></div><b>${at.toFixed(2)}</b></div>`;
+      });
+      return `<section><h3>${a} + ${b}</h3>${rows.join("")}<div class="mix ends"><span></span><div><span>← like ${a}</span><span>like ${b} →</span></div></div></section>`;
+    })
+    .join("");
+}
+
 const TOPICS = { free: "🌴 Free time", art: "🎨 Art", music: "🎵 Music", writing: "✍️ Writing", cs: "💻 Comp. science", bio: "🧬 Biology", math: "📐 Math", painting: "🖼️ Painting", drawing: "✏️ Drawing", game: "🎮 Game", app: "📱 App" };
 
 function drawLevels() {
@@ -221,6 +238,7 @@ const inline = {
   ...Object.fromEntries(Object.entries(RESULTS.levels).map(([k, v]) => [`lv-${k}`, `${v.D.toFixed(2)} (95% CI ${v.ci.map((n) => n.toFixed(2)).join(" to ")})`])),
 };
 for (const [m, d] of Object.entries(motifs)) for (const [k, g] of [["m", "solo"], ["g", "talk"]]) inline[`${k}-${m}`] = d[g].join(" of ");
+for (const [m, d] of Object.entries(RESULTS.mixes.models)) for (const k of ["pull", "moves"]) inline[`${k}-${m}`] = `${d[k][0].toFixed(2)} (95% CI ${d[k].slice(1).map((n) => n.toFixed(2)).join(" to ")})`;
 document.querySelectorAll("[data-v]").forEach((el) => (el.textContent = inline[el.dataset.v]));
 
 document.querySelectorAll(".models-key").forEach((el) => (el.innerHTML = MODELS.map((m) => `<span style="--c:${color(m)}"><i class="dot"></i>${m}</span>`).join("")));
@@ -229,6 +247,7 @@ document.querySelectorAll(".map").forEach(makeMap);
 drawPairs();
 drawSolo();
 drawSetup();
+drawMixes();
 drawLevels();
 drawForest();
 drawHabits("new");
