@@ -20,9 +20,6 @@ h1 { font-size: clamp(38px, 6.6vw, 68px); font-weight: 800; letter-spacing: -0.0
 .authors { font-size: 19px; margin: 26px 0 0; }
 .authors small { display: block; font-size: 13.5px; }
 .pu { height: 50px; width: auto; margin-top: 20px; }
-.links { margin: 18px 0 0; font-weight: 700; }
-.links a { text-decoration: none; }
-.links a:hover { text-decoration: underline; }
 
 h2 { font-size: clamp(26px, 3.4vw, 32px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin: 88px 0 0; text-wrap: balance; }
 p { margin: 18px 0 0; }
