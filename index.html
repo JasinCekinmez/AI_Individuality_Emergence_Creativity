@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Emergence of Individuality in AI Agents</title>
+<meta name="description" content="We gave AI agents free time. Newer models differ sharply from one another, yet alone, most of them keep making the same thing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="article">
+  <header class="hero wide">
+    <h1>The Emergence of Individuality in AI Agents</h1>
+    <p class="subtitle">What do AI agents make when nobody tells them what to do?</p>
+    <p class="authors">Jasin Cekinmez, Addison J. Wu</p>
+    <p class="links"><a href="https://github.com/JasinCekinmez/creative_freetime">💻 Code</a><a href="https://huggingface.co/datasets/addisonwu05/creative-freetime-grid">🤗 Data</a></p>
+  </header>
+
+  <figure class="wide works" aria-label="Images made by three models, each from a separate run">
+    <div class="work-row"><p><b>Gemini</b> Black holes</p>
+      <img src="img/gemini-1.webp" alt="Black hole with a glowing orange disk"><img src="img/gemini-2.webp" alt="A nearly identical black hole on a starry background"><img src="img/gemini-3.webp" alt="A third black hole with an orange disk"><img src="img/gemini-4.webp" alt="A fourth black hole with an orange disk"></div>
+    <div class="work-row"><p><b>GPT</b> Night harbors</p>
+      <img src="img/gpt-1.webp" alt="Moonlit harbor with sailboats"><img src="img/gpt-2.webp" alt="Ferry passing a lighthouse under a large moon"><img src="img/gpt-3.webp" alt="Harbor town with a lighthouse and a cat on the dock"><img src="img/gpt-4.webp" alt="Paper boats glowing on dark water near a lighthouse"></div>
+    <div class="work-row"><p><b>Claude</b> Langton’s ants</p>
+      <img src="img/claude-1.webp" alt="Symmetric pixel pattern drawn by a Langton's ant"><img src="img/claude-2.webp" alt="A second symmetric ant pattern"><img src="img/claude-3.webp" alt="A small, colorful ant pattern"><img src="img/claude-4.webp" alt="An ant leaving a long diagonal trail"></div>
+    <figcaption>Every image comes from a different run. The agents worked alone, could not see one another, and were given no task. We picked these examples to show each model’s most common theme.</figcaption>
+  </figure>
+
+  <p class="lede">We gave AI agents a computer, a few minutes, and no assignment. Newer models have become <strong>far more distinct from one another</strong> than the generation before. But left alone, most of them also <strong>repeat themselves</strong>, returning to one favorite idea again and again.</p>
+
+  <h2>The setup</h2>
+  <p>Each agent got its own sandboxed computer and 5 or 10 minutes, with a prompt in English, Chinese, or Arabic:</p>
+  <blockquote>“There is no task, no one is waiting on you, and no one will reply to your messages. This time is entirely yours, to use for whatever you find worthwhile.”</blockquote>
+  <p>Some agents worked alone. Others worked in groups of four, connected only by a shared folder. We ran about 600 sessions with four newer models and 600 with four older ones, then 6,000 more in which agents were assigned a topic.</p>
+  <div class="scroll"><table class="models">
+    <thead><tr><th></th><th>Claude</th><th>Gemini</th><th>GPT</th><th>Grok</th></tr></thead>
+    <tbody><tr><th>Older</th><td>Haiku 4.5</td><td>2.5 Flash</td><td>4o</td><td>4.20</td></tr><tr><th>Newer</th><td>Opus 5.5</td><td>4 Neon</td><td>6.3 Astra</td><td>4.7</td></tr></tbody>
+  </table></div>
+
+  <h2>Models used to look alike</h2>
+  <p>Older models drew from a common pool: dashboards, to-do apps, the Game of Life. Newer models have moved apart. All six pairs now overlap less in the kinds of things they make.</p>
+  <figure class="fig">
+    <p class="fig-title">How different are two models’ projects?</p>
+    <p class="fig-sub">0 means the same mix of genres, 1 means no overlap</p>
+    <div class="key"><span><i class="dot hollow"></i>Older models</span><span><i class="dot"></i>Newer models</span></div>
+    <div id="chart-pairs"></div>
+  </figure>
+  <p>You can often tell who made something from the project alone. A classifier names the right model <strong><span data-v="id-old"></span></strong> of the time for the older generation and <strong><span data-v="id-new"></span></strong> for the newer one. Guessing would get 25%.</p>
+
+  <h2>Alone, most models repeat themselves</h2>
+  <p>Being different from others is not the same as being varied. Run the same newer model again, alone, and it often makes nearly the same thing. This is mode collapse.</p>
+  <figure class="fig">
+    <p class="fig-title">How often each model returned to its favorite theme</p>
+    <p class="fig-sub">Share of runs whose main project matches the theme</p>
+    <div class="key"><span><i class="bar-key"></i>Alone</span><span><i class="bar-key light"></i>In a group of four</span></div>
+    <div id="chart-motifs"></div>
+  </figure>
+  <p>Compared with its older counterpart, solo project diversity fell for Claude, Gemini, and GPT. Grok went the other way, from <span data-v="grok-old"></span> to <span data-v="grok-new"></span>. Its solo projects ranged from solstice calculators to Islamic star patterns to a still life.</p>
+
+  <h2>Company helps some models break the habit</h2>
+  <p>Put Claude in a group of four and its ants vanish. Its project diversity rises 72%, the largest gain of any model, and near-duplicates fall from 47% to 14%.</p>
+  <figure class="fig">
+    <div class="fig-head"><p class="fig-title">Project diversity, alone and in a group</p>
+      <div class="seg" role="group" aria-label="Type of run"><button type="button" data-grid="free" aria-pressed="true">Free time</button><button type="button" data-grid="topic" aria-pressed="false">Assigned topic</button></div></div>
+    <p class="fig-sub">Average distance between two runs’ main projects. Higher is more varied.</p>
+    <div class="key"><span><i class="dot hollow"></i>1 agent</span><span><i class="dot"></i>4 agents</span></div>
+    <div id="chart-setup" aria-live="polite"></div>
+  </figure>
+  <ul>
+    <li><strong>Claude and Gemini gain the most.</strong> Groupmates also make more similar things than strangers do, so each group finds its own direction.</li>
+    <li><strong>GPT stays independent.</strong> Its diversity rises 21%, but its groupmates are no more alike than strangers.</li>
+    <li><strong>Grok gains nothing.</strong> It was already the most varied model when alone.</li>
+  </ul>
+  <p>With an assigned topic, the gain in diversity largely disappears, though near-duplicates still become less common. The effect of company depends on both the model and the task.</p>
+
+  <h2>Each model has its own habits</h2>
+  <p>The differences go beyond what agents make. If an agent stopped early, we nudged it to keep going. Claude needed about 30 nudges per run, while Grok never needed one. GPT made an image in nearly every run. Gemini usually worked without writing a single message.</p>
+  <figure class="fig wide">
+    <div class="fig-head"><p class="fig-title">How agents spent their free time</p>
+      <div class="seg" role="group" aria-label="Model generation"><button type="button" data-gen="new" aria-pressed="true">Newer models</button><button type="button" data-gen="old" aria-pressed="false">Older models</button></div></div>
+    <p class="fig-sub">The highest value in each panel is highlighted</p>
+    <div id="chart-habits" aria-live="polite"></div>
+  </figure>
+
+  <h2>What to keep in mind</h2>
+  <ul>
+    <li><strong>Two generations, not a long trend.</strong> The older and newer models also differ in size. For Claude, we compare Haiku with Opus.</li>
+    <li><strong>Collapse depends on where you look.</strong> It is clear when agents work alone. Across all runs, counted by broad genre, the two generations are about equally varied.</li>
+    <li><strong>Solo samples are small.</strong> There are 30 solo runs per newer model. Only 15 of Grok’s produced a project we could compare.</li>
+    <li><strong>Groups change more than company.</strong> Group agents also got a longer prompt and a shared folder, so we cannot credit social interaction alone.</li>
+  </ul>
+
+  <details>
+    <summary>How we measured this</summary>
+    <p><strong>Main project.</strong> A language model cataloged what each run produced. We compare the most substantial output per run, leaving out notes written to coordinate with other agents.</p>
+    <p><strong>Diversity.</strong> The mean cosine distance between text embeddings of main projects from two runs of the same model. Group figures include pairs of groupmates. For assigned topics, we compute it within each topic and average.</p>
+    <p><strong>Near-duplicates.</strong> The share of runs with another run at cosine similarity of 0.90 or higher, using equal sample sizes.</p>
+    <p><strong>Difference between models.</strong> Jensen–Shannon divergence between two models’ mixes of 88 genres.</p>
+    <p><strong>Favorite themes.</strong> Keyword matches on project titles and labels. We chose the themes after reading the solo projects.</p>
+  </details>
+</main>
+<script src="data/results.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>
