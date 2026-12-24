@@ -24,19 +24,17 @@ function drawPairs() {
     .join("");
 }
 
-function drawSetup(grid) {
-  const d = RESULTS.setup[grid];
-  $("#chart-setup").innerHTML = MODELS.map((m) => {
-    const a = d[m].solo.spread, b = d[m].talk.spread;
-    return dumbbell(m, a, b, [0.3, 0.7], 2, signed((b - a).toFixed(2)), color(m));
-  }).join("");
-}
-
-function drawSolo() {
-  const { old, free } = RESULTS.setup;
-  $("#chart-solo").innerHTML = MODELS.map((m) => {
-    const a = old[m].solo.spread, b = free[m].solo.spread;
-    return dumbbell(m, a, b, [0.3, 0.7], 2, signed((b - a).toFixed(2)), color(m));
+// One panel per model: older alone, newer alone, newer in a group.
+function drawVariety() {
+  const { old, free } = RESULTS.setup, xs = [26, 80, 134], y = (v) => 150 - (120 * (v - 0.3)) / 0.4;
+  $("#chart-variety").innerHTML = MODELS.map((m) => {
+    const v = [old[m].solo.spread, free[m].solo.spread, free[m].talk.spread], ticks = [["Older", "alone"], ["Newer", "alone"], ["Newer", "in group"]];
+    const line = (a, b, dash) => `<line x1="${xs[a]}" y1="${y(v[a])}" x2="${xs[b]}" y2="${y(v[b])}" ${dash ? 'stroke-dasharray="3 4"' : ""}/>`;
+    const dip = v[1] < v[0];
+    return `<div style="--c:${color(m)}"><h3>${m}</h3><svg viewBox="0 0 160 196" role="img" aria-label="${m}: ${v.map((n, i) => `${ticks[i].join(" ")} ${n.toFixed(2)}`).join(", ")}">
+      ${line(0, 1, true)}${line(1, 2)}
+      ${v.map((n, i) => `<circle cx="${xs[i]}" cy="${y(n)}" r="5.5" class="${i ? "" : "older"}"/><text x="${xs[i]}" y="${y(n) + ((i === 1) === dip ? 21 : -12)}" class="num">${n.toFixed(2)}</text>
+      <text x="${xs[i]}" y="180">${ticks[i][0]}</text><text x="${xs[i]}" y="193">${ticks[i][1]}</text>`).join("")}</svg></div>`;
   }).join("");
 }
 
@@ -213,23 +211,20 @@ function toggle(attr, draw) {
     }));
 }
 
-const { hivemind, motifs } = RESULTS;
+const { motifs } = RESULTS;
 const inline = {
   ...Object.fromEntries(Object.entries(RESULTS.levels).map(([k, v]) => [`lv-${k}`, `${v.D.toFixed(2)} (95% CI ${v.ci.map((n) => n.toFixed(2)).join(" to ")})`])),
 };
-for (const [m, d] of Object.entries(motifs)) inline["m-" + m] = d.solo[0];
-for (const [m, d] of Object.entries(hivemind.free)) inline["h-" + m] = signed(d.toFixed(3));
+for (const [m, d] of Object.entries(motifs)) for (const [k, g] of [["m", "solo"], ["g", "talk"]]) inline[`${k}-${m}`] = d[g].join(" of ");
 document.querySelectorAll("[data-v]").forEach((el) => (el.textContent = inline[el.dataset.v]));
 
 document.querySelectorAll(".models-key").forEach((el) => (el.innerHTML = MODELS.map((m) => `<span style="--c:${color(m)}"><i class="dot"></i>${m}</span>`).join("")));
 document.querySelectorAll(".map").forEach(makeMap);
 
 drawPairs();
-drawSolo();
-drawSetup("free");
+drawVariety();
 drawLevels();
 drawForest();
 drawHabits("new");
-toggle("grid", drawSetup);
 toggle("gen", drawHabits);
 toggle("runs", (v) => ["old", "new"].forEach((n) => filterMap(n, (p) => v === "all" || p[3] === +v, v === "all" ? null : +v)));

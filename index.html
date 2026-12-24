@@ -45,8 +45,8 @@
     </tbody>
   </table></div>
 
-  <h2>Models used to look alike</h2>
-  <p>We sort every project into its respective category, then use Jensen–Shannon divergence (JSD) to compare how each pair of models spreads its projects across categories.</p>
+  <h2>Models grew apart, but got stuck in their ways</h2>
+  <p>Older models made similar things. Newer ones do not. We sort every project into its respective category, then use Jensen–Shannon divergence (JSD) to compare how each pair of models spreads its projects across categories. Every pair has moved apart.</p>
   <figure class="fig">
     <p class="fig-title">How different are two models’ projects?</p>
     <p class="fig-sub">JSD from 0 (same mix of categories) to 1 (no overlap)</p>
@@ -54,33 +54,14 @@
     <div id="chart-pairs"></div>
     <figcaption>On average, JSD between models rises by 0.30, from 0.44 to 0.74.</figcaption>
   </figure>
-
-  <h2>Alone, most models repeat themselves</h2>
-  <p>Being different from others is not the same as being varied. Run the same model again, alone, and it often makes nearly the same thing. This is mode collapse, and in three of four families it is stronger in the newer model.</p>
+  <p>But standing out from other models is not the same as being varied. Left alone, most newer models keep returning to one idea. Claude simulated Langton’s ant in <span data-v="m-Claude"></span> solo runs, Gemini rendered black holes in <span data-v="m-Gemini"></span>, and GPT made harbors, lighthouses, or the sea in <span data-v="m-GPT"></span>. This is mode collapse, and only Grok avoids it.</p>
+  <p>Working in a group loosens the habit. Among agents in groups of four, the ants disappear (<span data-v="g-Claude"></span>), the black holes nearly do (<span data-v="g-Gemini"></span>), and the harbors become less common (<span data-v="g-GPT"></span>).</p>
   <figure class="fig">
-    <p class="fig-title">How varied is each model when it works alone?</p>
-    <p class="fig-sub">Average embedding distance between two solo runs. Higher is more varied.</p>
-    <div class="key"><span><i class="dot hollow"></i>Older model</span><span><i class="dot"></i>Newer model</span></div>
-    <div id="chart-solo"></div>
-  </figure>
-  <p>What does collapse look like? Of 30 solo Claude runs, <span data-v="m-Claude"></span> were about Langton’s ant, a simple simulation of an ant that draws patterns on a grid. Of 30 solo Gemini runs, <span data-v="m-Gemini"></span> rendered a black hole. GPT made <span data-v="m-GPT"></span> of 30 about harbors, lighthouses, or the sea. Grok broke the pattern, moving from solstice calculators to star patterns to a still life.</p>
-
-  <h2>Company helps some models break the habit</h2>
-  <p>Put Claude in a group of four copies of itself and the ants vanish. Its diversity rises from 0.35 to 0.60, the largest gain of any model. Try the “In a group of four” button on the map above to watch the clumps scatter.</p>
-  <figure class="fig">
-    <div class="fig-head"><p class="fig-title">Project diversity, alone and in a group</p>
-      <div class="seg" role="group" aria-label="Type of run"><button type="button" data-grid="free" aria-pressed="true">Free time</button><button type="button" data-grid="topic" aria-pressed="false">Assigned topic</button></div></div>
+    <p class="fig-title">Newer models lose variety alone and regain some in a group. Grok is the exception.</p>
     <p class="fig-sub">Average embedding distance between two runs. Higher is more varied.</p>
-    <div class="key"><span><i class="dot hollow"></i>1 agent</span><span><i class="dot"></i>4 agents</span></div>
-    <div id="chart-setup" aria-live="polite"></div>
+    <div id="chart-variety"></div>
   </figure>
-  <ul>
-    <li><strong>Claude and Gemini gain the most.</strong> Within a group, though, agents converge: groupmates’ projects are more alike than strangers’, by <span data-v="h-Claude"></span> for Claude and <span data-v="h-Gemini"></span> for Gemini in cosine similarity.</li>
-    <li><strong>GPT stays independent.</strong> It gains diversity with no sign of conforming to its group: the same difference is <span data-v="h-GPT"></span>.</li>
-    <li><strong>Grok gains nothing.</strong> It was already the most varied model when alone.</li>
-  </ul>
-  <p>Company also changes <em>what</em> agents make. Every model’s mix of projects shifts by more than shuffling the runs would produce (p ≤ 0.01).</p>
-  <p>Assign a topic and the gain in diversity largely disappears. Once everyone has a job, having company matters much less.</p>
+  <p>This depends on having freedom. When we assign a topic, working in a group barely changes how varied a model is.</p>
 
   <h2>Granularity matters surprisingly little</h2>
   <p>We gave agents no instruction, a subject (“Spend your time on music”), or a specific task (“Make a painting”). Projects become more similar as the prompt narrows, but models stay at least as distinct from one another.</p>
