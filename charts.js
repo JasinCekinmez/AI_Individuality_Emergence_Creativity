@@ -43,22 +43,22 @@ function drawSolo() {
   }).join("");
 }
 
-const TOPICS = { free: "Free time", art: "Art", music: "Music", writing: "Writing", cs: "Comp. science", bio: "Biology", math: "Math", painting: "Painting", drawing: "Drawing", game: "Game", app: "App" };
+const TOPICS = { free: "🌴 Free time", art: "🎨 Art", music: "🎵 Music", writing: "✍️ Writing", cs: "💻 Comp. science", bio: "🧬 Biology", math: "📐 Math", painting: "🖼️ Painting", drawing: "✏️ Drawing", game: "🎮 Game", app: "📱 App" };
 
 function drawLevels() {
   const names = { nothing: "No instruction", subject: "Subject", task: "Specific task" };
   $("#chart-levels").innerHTML = Object.entries(RESULTS.levels)
-    .map(([k, v]) => dumbbell(names[k], v.same, v.different, [0.35, 0.75], 2, v.D.toFixed(2), "var(--ink)"))
+    .map(([k, v]) => dumbbell(names[k], v.same, v.different, [0.35, 0.75], 2, v.D.toFixed(2), `var(--${k})`))
     .join("");
 }
 
 function drawForest() {
-  const levels = [["No instruction", ["free"]], ["Subject", ["art", "music", "writing", "cs", "bio", "math"]], ["Specific task", ["painting", "drawing", "game", "app"]]];
+  const levels = [["No instruction", "nothing", ["free"]], ["Subject", "subject", ["art", "music", "writing", "cs", "bio", "math"]], ["Specific task", "task", ["painting", "drawing", "game", "app"]]];
   const x = (v) => (100 * v) / 0.5;
   $("#chart-forest").innerHTML = levels
-    .map(([name, ds]) => `<p class="forest-level">${name}</p>` + ds.map((d) => {
+    .map(([name, level, ds]) => `<p class="forest-level">${name}</p>` + ds.map((d) => {
       const { D, ci } = RESULTS.specificity[d];
-      return `<div class="forest"><span>${TOPICS[d]}</span><div><i class="ci" style="left:${x(ci[0])}%;width:${x(ci[1] - ci[0])}%"></i><i class="dot" style="left:${x(D)}%"></i></div><b>${D.toFixed(2)}</b></div>`;
+      return `<div class="forest" style="--c:var(--${level})"><span>${TOPICS[d]}</span><div><i class="ci" style="left:${x(ci[0])}%;width:${x(ci[1] - ci[0])}%"></i><i class="dot" style="left:${x(D)}%"></i></div><b>${D.toFixed(2)}</b></div>`;
     }).join(""))
     .join("");
 }

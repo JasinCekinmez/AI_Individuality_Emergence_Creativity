@@ -2,6 +2,7 @@
 :root {
   --ink: #000; --rule: #dde1e6; --rule-strong: #a9b1bb; --wash: #f3f5f7; --mark: #ffd84d;
   --claude: #d06a45; --gemini: #3f7de0; --gpt: #17906f; --grok: #000;
+  --nothing: #7b5bd6; --subject: #d4437c; --task: #c98a00;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -65,9 +66,10 @@ th { white-space: nowrap; }
 .forest-level { margin: 16px 0 2px; font-size: 14px; font-weight: 700; }
 .forest { display: grid; grid-template-columns: 128px minmax(0, 1fr) 40px; align-items: center; gap: 14px; height: 28px; font-size: 14.5px; }
 .forest > div { position: relative; height: 100%; border-left: 1.5px solid var(--rule-strong); }
-.forest .ci { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--rule-strong); }
+.forest .ci { position: absolute; top: calc(50% - 1.5px); height: 3px; background: var(--c); opacity: 0.35; }
 .forest .dot { position: absolute; top: 50%; transform: translate(-50%, -50%); }
 .forest b { text-align: right; }
+.forest span { white-space: nowrap; }
 
 .maps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .map-title { margin: 6px 0 8px; font-weight: 700; font-size: 15px; }
@@ -120,7 +122,7 @@ th { white-space: nowrap; }
   .map[data-map="old"], .map[data-map="new"] { height: 490px; }
   th, td { padding-right: 8px; }
   table { font-size: 14.5px; }
-  .forest { grid-template-columns: 112px minmax(0, 1fr) 34px; gap: 8px; }
+  .forest { grid-template-columns: 126px minmax(0, 1fr) 34px; gap: 8px; }
   .db { grid-template-columns: 74px minmax(0, 1fr) 44px; gap: 6px; font-size: 14px; }
 }
 @media (max-width: 640px) { .callout { font-size: 12px; } .callout img { width: 62px; height: 36px; } .callout i { font-size: 21px; } }
