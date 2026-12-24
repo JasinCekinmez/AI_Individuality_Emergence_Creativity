@@ -36,7 +36,7 @@ figure { margin: 0; }
 .work-row p { margin: 0; font-size: 14.5px; line-height: 1.35; }
 .work-row b { display: block; font-size: 18px; }
 .work-row img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
-figcaption { font-size: 14px; line-height: 1.5; margin: 14px auto 0; max-width: 660px; }
+figcaption { text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5; margin: 14px auto 0; max-width: 660px; }
 
 .scroll { overflow-x: auto; margin-top: 24px; }
 table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; }
