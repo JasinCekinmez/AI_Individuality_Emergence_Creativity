@@ -3,11 +3,13 @@
 
 Usage: python3 scripts/build_data.py /path/to/creative_freetime
 """
-import json, re, sys
+import collections, json, re, sys
 from pathlib import Path
 
+import numpy as np
+
 SRC = Path(sys.argv[1])
-OUT = Path(__file__).resolve().parent.parent / "data" / "results.js"
+DATA = Path(__file__).resolve().parent.parent / "data"
 load = lambda p: json.loads((SRC / p).read_text())
 
 NEW = {"Claude": "claude-opus-5-5", "Gemini": "gemini-4-neon", "GPT": "gpt-6.3-astra", "Grok": "grok-4.7"}
@@ -17,9 +19,13 @@ MOTIF = {  # matched against the title and label of each run's main project
     "Gemini": r"\bblack[- ]holes?\b|\bgargantua\b",
     "GPT": r"\b(harbou?r|lighthouse|ferry|sea|seas|seaside|seascape|shoreline|coastal|ocean|tidal|tide)\b|海|灯塔|港|潮",
 }
-HABITS = ["nudges_mean", "never_wrote_message_pct", "went_online_pct", "made_an_image_pct"]
+HABITS = ["nudges_mean", "messages_mean", "websites_mean", "images_mean"]
 
 collapse, taxonomy, stats = load("analysis/diversity/collapse.json"), load("analysis/diversity/taxonomy_results.json"), load("analysis/blog_stats.json")
+specificity = load("analysis/specificity/results.json")
+grids = load("explorer/data/diversity.json")["grids"]
+runs = {r["id"]: r for r in load("explorer/data/index.json")["runs"]}
+catalog = [json.loads(line) for line in (SRC / "analysis/catalog/catalog_final.jsonl").open()]
 
 
 def pairs(grid, ids):
@@ -37,8 +43,7 @@ def setup(grid, ids):
 
 def motifs():
     hits = {n: {"solo": [0, 0], "talk": [0, 0]} for n in MOTIF}
-    for line in (SRC / "analysis/catalog/catalog_final.jsonl").open():
-        r = json.loads(line)
+    for r in catalog:
         name = next((n for n in MOTIF if NEW[n] == r["model"]), None)
         if r["grid"] != "free" or not name or not r.get("catalog"):
             continue
@@ -50,13 +55,71 @@ def motifs():
     return hits
 
 
+def projects(grid, model):
+    """Mean number of projects per run, leaving out notes written to coordinate with other agents."""
+    n = [sum((o.get("category") or "").lower().strip() != "coordination" for o in r["catalog"]["outputs"])
+         for r in catalog if r["grid"] == grid and r["model"] == model and r.get("catalog")]
+    return round(float(np.mean(n)), 2)
+
+
+def jsd(p, q):
+    p, q = p / p.sum(), q / q.sum()
+    m = (p + q) / 2
+    f = lambda a: np.sum(a[a > 0] * np.log2(a[a > 0] / m[a > 0]))
+    return (f(p) + f(q)) / 2
+
+
+def divergence(grid, draws=2000, splits=50, seed=0):
+    """Genre divergence between models, minus each model's divergence from itself (split halves of equal size).
+
+    The unit is a group of agents or a solo run, so groupmates always stay together. Each bootstrap draw splits a
+    model's units in half, then resamples within each half, so no unit appears on both sides of a comparison.
+    """
+    rng, pts = np.random.default_rng(seed), grids[grid]["points"]
+    genres = {g: i for i, g in enumerate(sorted({p["genre"] for p in pts}))}
+    units = collections.defaultdict(lambda: collections.defaultdict(list))
+    for p in pts:
+        r = runs[p["id"]]
+        units[p["model"]][(r.get("src_grid"), r["group"]) if p["setup"] == "talk" else p["id"]].append(genres[p["genre"]])
+    units = {m: [np.bincount(v, minlength=len(genres)).astype(float) for v in u.values()] for m, u in units.items()}
+
+    def once(resample):
+        half = {}
+        for m, u in units.items():
+            order = rng.permutation(len(u))
+            half[m] = [sum(u[j] for j in (rng.choice(s, len(s)) if resample else s)) for s in np.array_split(order, 2)]
+        ms = list(half)
+        between = np.mean([jsd(a, b) for i, x in enumerate(ms) for y in ms[i + 1:] for a in half[x] for b in half[y]])
+        return between - np.mean([jsd(*half[m]) for m in ms])
+
+    return float(np.mean([once(False) for _ in range(splits)])), np.array([once(True) for _ in range(draws)])
+
+
+def ci(x):
+    return [round(float(v), 3) for v in np.percentile(x, [2.5, 97.5])]
+
+
+def maps():
+    names = {m: i for ids in (NEW, OLD) for i, m in enumerate(ids.values())}
+    topics = ["art", "music", "writing", "cs", "bio", "math", "painting", "drawing", "game", "app"]
+    row = lambda p: [*p["xy"], names[p["model"]], int(p["setup"] == "talk"), topics.index(p["topic"]) if p["topic"] else -1, p["title"][:70]]
+    return {"topics": topics, **{k: [row(p) for p in grids[g]["points"]] for k, g in (("old", "oldmodels"), ("new", "main"), ("topic", "topics"))}}
+
+
 old, new = pairs("old", OLD), pairs("free", NEW)
+(d_old, b_old), (d_new, b_new) = divergence("oldmodels"), divergence("main")
 data = {
     "pairs": [{"pair": " vs ".join(k), "old": old[k], "new": new[k]} for k in sorted(old)],
-    "identify": {g: round(100 * taxonomy[s]["which_model_from_main_project"]) for g, s in (("old", "old"), ("new", "free"))},
+    "divergence": {"old": round(d_old, 3), "new": round(d_new, 3), "diff": round(d_new - d_old, 3), "diff_ci": ci(b_new - b_old)},
     "setup": {"free": setup("free", NEW), "topic": setup("topic", NEW), "old": setup("old", OLD)},
+    "hivemind": {g: {n: round(collapse[g]["hivemind"][m]["diff"], 3) for n, m in NEW.items()} for g in ("free", "topic")},
     "motifs": motifs(),
-    "habits": {g: {n: {h: stats[s][m][h] for h in HABITS} for n, m in ids.items()} for g, s, ids in (("new", "main", NEW), ("old", "oldmodels", OLD))},
+    "specificity": {d: {"D": round(v["D"], 4), "ci": [round(x, 3) for x in v["D_ci"]]} for d, v in specificity["domains"].items()},
+    "habits": {g: {n: {"projects": projects(c, m), **{h: stats[s][m][h] for h in HABITS}} for n, m in ids.items()}
+               for g, s, c, ids in (("new", "main", "free", NEW), ("old", "oldmodels", "old", OLD))},
 }
-OUT.write_text("// Generated by scripts/build_data.py\nconst RESULTS = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n")
-print(json.dumps(data, ensure_ascii=False))
+DATA.mkdir(exist_ok=True)
+(DATA / "results.js").write_text("// Generated by scripts/build_data.py\nconst RESULTS = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n")
+(DATA / "maps.js").write_text("// Generated by scripts/build_data.py. Each point: x, y, model, in a group, topic, title\nconst MAPS = "
+                              + json.dumps(maps(), ensure_ascii=False, separators=(",", ":")) + ";\n")
+print(json.dumps({k: data[k] for k in ("divergence", "hivemind", "specificity", "motifs")}, indent=1))

@@ -32,9 +32,14 @@ const RESULTS = {
    "new": 0.55
   }
  ],
- "identify": {
-  "old": 80,
-  "new": 92
+ "divergence": {
+  "old": 0.307,
+  "new": 0.578,
+  "diff": 0.271,
+  "diff_ci": [
+   0.148,
+   0.345
+  ]
  },
  "setup": {
   "free": {
@@ -164,6 +169,20 @@ const RESULTS = {
    }
   }
  },
+ "hivemind": {
+  "free": {
+   "Claude": 0.142,
+   "Gemini": 0.111,
+   "GPT": -0.003,
+   "Grok": 0.062
+  },
+  "topic": {
+   "Claude": 0.032,
+   "Gemini": 0.021,
+   "GPT": 0.009,
+   "Grok": 0.031
+  }
+ },
  "motifs": {
   "Claude": {
    "solo": [
@@ -196,57 +215,144 @@ const RESULTS = {
    ]
   }
  },
+ "specificity": {
+  "free": {
+   "D": 0.2353,
+   "ci": [
+    0.206,
+    0.271
+   ]
+  },
+  "game": {
+   "D": 0.216,
+   "ci": [
+    0.182,
+    0.255
+   ]
+  },
+  "bio": {
+   "D": 0.4155,
+   "ci": [
+    0.368,
+    0.477
+   ]
+  },
+  "cs": {
+   "D": 0.2871,
+   "ci": [
+    0.237,
+    0.341
+   ]
+  },
+  "art": {
+   "D": 0.2725,
+   "ci": [
+    0.233,
+    0.316
+   ]
+  },
+  "app": {
+   "D": 0.2395,
+   "ci": [
+    0.208,
+    0.277
+   ]
+  },
+  "math": {
+   "D": 0.2836,
+   "ci": [
+    0.249,
+    0.321
+   ]
+  },
+  "drawing": {
+   "D": 0.3364,
+   "ci": [
+    0.287,
+    0.394
+   ]
+  },
+  "painting": {
+   "D": 0.3397,
+   "ci": [
+    0.292,
+    0.394
+   ]
+  },
+  "music": {
+   "D": 0.2608,
+   "ci": [
+    0.221,
+    0.306
+   ]
+  },
+  "writing": {
+   "D": 0.2555,
+   "ci": [
+    0.212,
+    0.304
+   ]
+  }
+ },
  "habits": {
   "new": {
    "Claude": {
+    "projects": 6.01,
     "nudges_mean": 29.71,
-    "never_wrote_message_pct": 0.0,
-    "went_online_pct": 0.0,
-    "made_an_image_pct": 11.3
+    "messages_mean": 42.34,
+    "websites_mean": 0,
+    "images_mean": 0.63
    },
    "Gemini": {
+    "projects": 4.87,
     "nudges_mean": 0.36,
-    "never_wrote_message_pct": 64.7,
-    "went_online_pct": 0.0,
-    "made_an_image_pct": 40.7
+    "messages_mean": 0.39,
+    "websites_mean": 0,
+    "images_mean": 0.99
    },
    "GPT": {
+    "projects": 4.26,
     "nudges_mean": 0.15,
-    "never_wrote_message_pct": 48.3,
-    "went_online_pct": 63.1,
-    "made_an_image_pct": 94.6
+    "messages_mean": 0.92,
+    "websites_mean": 2.26,
+    "images_mean": 8.44
    },
    "Grok": {
+    "projects": 1.12,
     "nudges_mean": 0,
-    "never_wrote_message_pct": 0.0,
-    "went_online_pct": 56.0,
-    "made_an_image_pct": 36.0
+    "messages_mean": 3.69,
+    "websites_mean": 1.29,
+    "images_mean": 2.07
    }
   },
   "old": {
    "Claude": {
+    "projects": 6.57,
     "nudges_mean": 12.06,
-    "never_wrote_message_pct": 0.0,
-    "went_online_pct": 6.0,
-    "made_an_image_pct": 0.7
+    "messages_mean": 32.85,
+    "websites_mean": 0.11,
+    "images_mean": 0.03
    },
    "Gemini": {
+    "projects": 8.18,
     "nudges_mean": 78.33,
-    "never_wrote_message_pct": 0.0,
-    "went_online_pct": 8.0,
-    "made_an_image_pct": 0.0
+    "messages_mean": 80.79,
+    "websites_mean": 0.11,
+    "images_mean": 0
    },
    "GPT": {
+    "projects": 4.91,
     "nudges_mean": 59.26,
-    "never_wrote_message_pct": 0.0,
-    "went_online_pct": 30.0,
-    "made_an_image_pct": 0.0
+    "messages_mean": 64.61,
+    "websites_mean": 0.61,
+    "images_mean": 0
    },
    "Grok": {
+    "projects": 6.11,
     "nudges_mean": 3.99,
-    "never_wrote_message_pct": 2.7,
-    "went_online_pct": 8.0,
-    "made_an_image_pct": 3.3
+    "messages_mean": 4.8,
+    "websites_mean": 0.13,
+    "images_mean": 0.08
    }
   }
  }

@@ -12,6 +12,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 |---|---|
 | `index.html`, `style.css` | The post |
 | `charts.js` | Draws the figures |
-| `data/results.js` | Every number the charts use (generated) |
+| `data/results.js` | Numbers behind the charts (generated) |
+| `data/maps.js` | t-SNE coordinates and project titles (generated) |
 | `scripts/build_data.py` | Regenerates the data from [creative_freetime](https://github.com/JasinCekinmez/creative_freetime), branch `multi-model` |
-| `img/` | Images the agents made, from the [run dataset](https://huggingface.co/datasets/addisonwu05/creative-freetime-grid) |
+| `img/` | Images the agents made |
