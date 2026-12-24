@@ -24,8 +24,8 @@ function drawPairs() {
     .join("");
 }
 
-function drawSetup(grid) {
-  const d = RESULTS.setup[grid];
+function drawSetup() {
+  const d = RESULTS.setup.free;
   $("#chart-setup").innerHTML = MODELS.map((m) => {
     const a = d[m].solo.spread, b = d[m].talk.spread;
     return dumbbell(m, a, b, [0.3, 0.7], 2, signed((b - a).toFixed(2)), color(m));
@@ -213,12 +213,11 @@ function toggle(attr, draw) {
     }));
 }
 
-const { hivemind, motifs } = RESULTS;
+const { motifs } = RESULTS;
 const inline = {
   ...Object.fromEntries(Object.entries(RESULTS.levels).map(([k, v]) => [`lv-${k}`, `${v.D.toFixed(2)} (95% CI ${v.ci.map((n) => n.toFixed(2)).join(" to ")})`])),
 };
-for (const [m, d] of Object.entries(motifs)) inline["m-" + m] = d.solo[0];
-for (const [m, d] of Object.entries(hivemind.free)) inline["h-" + m] = signed(d.toFixed(3));
+for (const [m, d] of Object.entries(motifs)) for (const [k, g] of [["m", "solo"], ["g", "talk"]]) inline[`${k}-${m}`] = d[g].join(" of ");
 document.querySelectorAll("[data-v]").forEach((el) => (el.textContent = inline[el.dataset.v]));
 
 document.querySelectorAll(".models-key").forEach((el) => (el.innerHTML = MODELS.map((m) => `<span style="--c:${color(m)}"><i class="dot"></i>${m}</span>`).join("")));
@@ -226,10 +225,9 @@ document.querySelectorAll(".map").forEach(makeMap);
 
 drawPairs();
 drawSolo();
-drawSetup("free");
+drawSetup();
 drawLevels();
 drawForest();
 drawHabits("new");
-toggle("grid", drawSetup);
 toggle("gen", drawHabits);
 toggle("runs", (v) => ["old", "new"].forEach((n) => filterMap(n, (p) => v === "all" || p[3] === +v, v === "all" ? null : +v)));

@@ -91,6 +91,15 @@ th.n, td.n { text-align: right; padding: 9px 0 9px 14px; }
 #tip pre { margin: 0; font: 10px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 #tip img { display: block; width: 100%; height: 170px; object-fit: contain; background: #f3f5f7; margin-bottom: 10px; border-radius: 2px; }
 
+/* Three charts side by side. Rows are taller in the four-row charts so all three end level. */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+@media (min-width: 901px) {
+  .trio .fig-sub { min-height: 2.8em; }
+  .trio .db { grid-template-columns: 66px minmax(0, 1fr) 42px; gap: 8px; font-size: 14px; }
+  #chart-solo .db, #chart-setup .db { height: 69px; }
+}
+@media (max-width: 900px) { .trio { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+
 #chart-habits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin-top: 22px; }
 .panel h3 { margin: 0 0 10px; font-size: 15px; line-height: 1.3; }
 .habit { display: grid; grid-template-columns: 52px minmax(0, 1fr) 38px; align-items: center; gap: 7px; height: 31px; font-size: 14px; }
