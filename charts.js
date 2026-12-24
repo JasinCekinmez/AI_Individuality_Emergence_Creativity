@@ -42,8 +42,15 @@ function drawSolo() {
 
 const TOPICS = { free: "Free time", art: "Art", music: "Music", writing: "Writing", cs: "Comp. science", bio: "Biology", math: "Math", painting: "Painting", drawing: "Drawing", game: "Game", app: "App" };
 
+function drawLevels() {
+  const names = { nothing: "No instruction", subject: "Subject", task: "Specific task" };
+  $("#chart-levels").innerHTML = Object.entries(RESULTS.levels)
+    .map(([k, v]) => dumbbell(names[k], v.same, v.different, [0.35, 0.75], 2, v.D.toFixed(2), "var(--ink)"))
+    .join("");
+}
+
 function drawForest() {
-  const levels = [["Nothing", ["free"]], ["Subject", ["art", "music", "writing", "cs", "bio", "math"]], ["Task", ["painting", "drawing", "game", "app"]]];
+  const levels = [["No instruction", ["free"]], ["Subject", ["art", "music", "writing", "cs", "bio", "math"]], ["Specific task", ["painting", "drawing", "game", "app"]]];
   const x = (v) => (100 * v) / 0.5;
   $("#chart-forest").innerHTML = levels
     .map(([name, ds]) => `<p class="forest-level">${name}</p>` + ds.map((d) => {
@@ -206,12 +213,9 @@ function toggle(attr, draw) {
     }));
 }
 
-const { divergence: dv, hivemind, motifs } = RESULTS;
+const { hivemind, motifs } = RESULTS;
 const inline = {
-  "div-old": dv.old.toFixed(2),
-  "div-new": dv.new.toFixed(2),
-  "div-diff": signed(dv.diff.toFixed(2)),
-  "div-ci": dv.diff_ci.map((v) => v.toFixed(2)).join(" to "),
+  ...Object.fromEntries(Object.entries(RESULTS.levels).map(([k, v]) => [`lv-${k}`, `${v.D.toFixed(2)} (95% CI ${v.ci.map((n) => n.toFixed(2)).join(" to ")})`])),
 };
 for (const [m, d] of Object.entries(motifs)) inline["m-" + m] = d.solo[0];
 for (const [m, d] of Object.entries(hivemind.free)) inline["h-" + m] = signed(d.toFixed(3));
@@ -224,6 +228,7 @@ document.querySelectorAll(".map").forEach(makeMap);
 drawPairs();
 drawSolo();
 drawSetup("free");
+drawLevels();
 drawForest();
 drawHabits("new");
 toggle("grid", drawSetup);

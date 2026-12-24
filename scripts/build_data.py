@@ -135,6 +135,7 @@ data = {
     "setup": {"free": setup("free", NEW), "topic": setup("topic", NEW), "old": setup("old", OLD)},
     "hivemind": {g: {n: round(collapse[g]["hivemind"][m]["diff"], 3) for n, m in NEW.items()} for g in ("free", "topic")},
     "motifs": motifs(),
+    "levels": {k: {"same": round(v["within"], 4), "different": round(v["between"], 4), "D": round(v["D"], 4), "ci": [round(x, 4) for x in v["D_ci"]]} for k, v in specificity["levels"].items()},
     "specificity": {d: {"D": round(v["D"], 4), "ci": [round(x, 3) for x in v["D_ci"]]} for d, v in specificity["domains"].items()},
     "habits": {g: {n: {"projects": projects(c, m), **{h: stats[s][m][h] for h in HABITS}} for n, m in ids.items()}
                for g, s, c, ids in (("new", "main", "free", NEW), ("old", "oldmodels", "old", OLD))},

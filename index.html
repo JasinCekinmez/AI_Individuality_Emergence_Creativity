@@ -82,19 +82,15 @@
   <p>Company also changes <em>what</em> agents make. Every model’s mix of projects shifts by more than shuffling the runs would produce (p ≤ 0.01).</p>
   <p>Assign a topic and the gain in diversity largely disappears. Once everyone has a job, having company matters much less.</p>
 
-  <h2>A narrower prompt does not erase the differences</h2>
-  <p>Ask two people to spend ten free minutes however they like, and they will do very different things. Ask both to write a song, and you get two songs. That makes them more alike, but the songs could still be as distinctive as the people who wrote them.</p>
-  <p>We tested whether the same holds for agents, at three levels of granularity:</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Level</th><th>Instruction</th><th class="n">Same model</th><th class="n">Different models</th><th class="n">Distinctiveness</th></tr></thead>
-    <tbody>
-      <tr><th>Nothing</th><td>Free time</td><td class="n">0.56</td><td class="n">0.69</td><td class="n"><b>0.24</b></td></tr>
-      <tr><th>Subject</th><td>“Spend your time on music”</td><td class="n">0.46</td><td class="n">0.59</td><td class="n"><b>0.30</b></td></tr>
-      <tr><th>Task</th><td>“Make a painting”</td><td class="n">0.42</td><td class="n">0.53</td><td class="n"><b>0.28</b></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">The middle columns are average embedding distances between two runs.</p>
-  <p>As prompts narrow, everything gets closer together. But models do not become more alike <em>relative to the room that is left</em>. We call this distinctiveness: how much farther apart two different models are than two runs of the same model. A value of 0.24 means different models are 1.24 times as far apart. It is above zero in all 11 settings.</p>
+  <h2>Granularity matters surprisingly little</h2>
+  <p>We gave agents no instruction, a subject (“Spend your time on music”), or a specific task (“Make a painting”). Projects become more similar as the prompt narrows, but models stay at least as distinct from one another.</p>
+  <figure class="fig">
+    <p class="fig-title">Projects get closer, but the gap between models stays</p>
+    <p class="fig-sub">Average embedding distance between two runs. Distinctiveness is how much larger that distance is for different models than for the same model.</p>
+    <div class="fig-head"><div class="key"><span><i class="dot hollow"></i>Same model</span><span><i class="dot"></i>Different models</span></div><b class="col">Distinctiveness</b></div>
+    <div id="chart-levels"></div>
+    <figcaption>Distinctiveness is <span data-v="lv-nothing"></span> with no instruction, <span data-v="lv-subject"></span> with a subject, and <span data-v="lv-task"></span> with a task.</figcaption>
+  </figure>
   <figure class="fig">
     <p class="fig-title">Distinctiveness in each setting</p>
     <p class="fig-sub">0 means different models are no farther apart than reruns of one model. Lines show 95% confidence intervals.</p>
@@ -106,7 +102,7 @@
     <li><strong>Sorting projects more finely.</strong> Broad genres make models look more alike than they are, since every painting lands on the same few shelves. So we sort each setting into the same number of categories. Divergence still falls as prompts narrow, but it falls less with finer categories, and it stays well above zero.</li>
   </ul>
   <div class="scroll"><table>
-    <thead><tr><th>Categories per setting</th><th class="n">Nothing</th><th class="n">Subject</th><th class="n">Task</th></tr></thead>
+    <thead><tr><th>Categories per setting</th><th class="n">No instruction</th><th class="n">Subject</th><th class="n">Specific task</th></tr></thead>
     <tbody>
       <tr><th>4</th><td class="n">0.63</td><td class="n">0.45</td><td class="n">0.39</td></tr>
       <tr><th>8</th><td class="n">0.65</td><td class="n">0.54</td><td class="n">0.47</td></tr>
@@ -132,29 +128,6 @@
     <p class="fig-sub">The highest value in each panel is highlighted</p>
     <div id="chart-habits" aria-live="polite"></div>
   </figure>
-
-  <h2>Exactly what we did</h2>
-  <ol>
-    <li><strong>Catalog.</strong> Claude Sonnet 5.5 read a log of each run, without being told which model produced it. It listed every project with a title, a one-sentence summary, and labels.</li>
-    <li><strong>Pick one project per run.</strong> We keep the most substantial project, so a model that makes many small things does not look more varied. Notes written to coordinate with other agents are left out.</li>
-    <li><strong>Embed.</strong> OpenAI’s text-embedding-3-large turns each project’s labels, title, and summary into 1,024 numbers. Distance is cosine distance.</li>
-    <li><strong>Sort into genres.</strong> Sonnet built a fixed list of 88 genres in 10 categories from the labels, then assigned each label to one.</li>
-    <li><strong>Measure divergence.</strong> We use Jensen–Shannon divergence between genre mixes. To remove noise, we split each model’s runs in half and subtract the divergence between its halves. After that correction, the average rises from <span data-v="div-old"></span> to <span data-v="div-new"></span>, a difference of <span data-v="div-diff"></span> (95% CI <span data-v="div-ci"></span>). Intervals come from 2,000 bootstrap draws that keep groupmates together.</li>
-    <li><strong>Measure distinctiveness.</strong> Between-model distance divided by same-model distance, minus one. We compare only runs with the same language, time, and group size, and never two groupmates. Intervals use 1,000 bootstrap draws.</li>
-    <li><strong>Test it.</strong> Shuffling model names gives p = 0.003 in every setting, the smallest value 300 shuffles allow. Going from subject to task changes distinctiveness by −0.01 (95% CI −0.04 to 0.02), equivalent to no change within a margin of ±0.047 (a fifth of the free-time value). It is slightly higher with a subject than in free time (+0.06, 95% CI 0.02 to 0.10).</li>
-    <li><strong>Check the other conditions.</strong> Prompt language changes what every newer model makes (p ≤ 0.035), but has little effect on how varied it is. Time matters least.</li>
-  </ol>
-
-  <h2>What to keep in mind</h2>
-  <ul>
-    <li><strong>Two generations are not a long trend.</strong> The older and newer models also differ in size. For Claude, we compare Haiku with Opus.</li>
-    <li><strong>Collapse depends on where you look.</strong> It is clear when agents work alone. Across all runs, counted by genre, the two generations are about equally varied.</li>
-    <li><strong>Solo samples are small.</strong> There are 30 solo runs per model, and only 15 of Grok 4.7’s produced a project. The diversity scores do not have confidence intervals yet.</li>
-    <li><strong>Grok often makes nothing.</strong> We compare only runs that produced a project. Treating “made nothing” as its own category gives the same picture.</li>
-    <li><strong>Groups change more than company.</strong> Those agents also got a longer prompt and a shared folder, so we cannot credit social interaction alone.</li>
-    <li><strong>We measure descriptions, not the works themselves.</strong> The results rest on one embedding model and on summaries written by another model.</li>
-    <li><strong>Free time was a separate batch.</strong> It used the same setup as the assigned runs, but was not run alongside them.</li>
-  </ul>
 </main>
 <div id="tip" hidden></div>
 <script src="data/results.js"></script>
