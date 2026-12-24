@@ -36,8 +36,6 @@ figcaption { text-align: center; text-wrap: balance; font-size: 14px; line-heigh
 table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.4; }
 th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); }
 th { white-space: nowrap; }
-th.n, td.n { text-align: right; padding: 9px 0 9px 14px; }
-.note { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
 
 .fig { margin: 36px 0 14px; }
 .fig-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
@@ -116,9 +114,7 @@ th.n, td.n { text-align: right; padding: 9px 0 9px 14px; }
   .maps { grid-template-columns: minmax(0, 1fr); }
   .map { height: 340px; }
   .map[data-map="old"], .map[data-map="new"] { height: 490px; }
-  th.n { white-space: normal; }
   th, td { padding-right: 8px; }
-  th.n, td.n { padding-left: 6px; }
   table { font-size: 14.5px; }
   .forest { grid-template-columns: 112px minmax(0, 1fr) 34px; gap: 8px; }
   .db { grid-template-columns: 74px minmax(0, 1fr) 44px; gap: 6px; font-size: 14px; }

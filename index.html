@@ -81,21 +81,6 @@
     <p class="fig-sub">0 means different models are no farther apart than reruns of one model. Lines show 95% confidence intervals.</p>
     <div id="chart-forest"></div>
   </figure>
-  <p>Two other tests give a more mixed picture, but neither shows the differences vanishing.</p>
-  <ul>
-    <li><strong>Guessing the author.</strong> A classifier shown only the project can still name the model. Its balanced accuracy is 0.89 in free time, 0.81 with a subject, and 0.82 with a task, against 0.25 for guessing.</li>
-    <li><strong>Sorting projects more finely.</strong> Broad genres make models look more alike than they are, since every painting lands on the same few shelves. So we sort each setting into the same number of categories. Divergence still falls as prompts narrow, but it falls less with finer categories, and it stays well above zero.</li>
-  </ul>
-  <div class="scroll"><table>
-    <thead><tr><th>Categories per setting</th><th class="n">No instruction</th><th class="n">Subject</th><th class="n">Specific task</th></tr></thead>
-    <tbody>
-      <tr><th>4</th><td class="n">0.63</td><td class="n">0.45</td><td class="n">0.39</td></tr>
-      <tr><th>8</th><td class="n">0.65</td><td class="n">0.54</td><td class="n">0.47</td></tr>
-      <tr><th>16</th><td class="n">0.74</td><td class="n">0.64</td><td class="n">0.58</td></tr>
-      <tr><th>32</th><td class="n">0.76</td><td class="n">0.67</td><td class="n">0.64</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Divergence between models, minus each model’s divergence from itself.</p>
 
   <h2>Each model has its own habits</h2>
   <p>The character shows in how agents work, too. If an agent stopped early, we nudged it to keep going. Claude needed about 30 nudges per run and wrote about 42 messages, though no one would reply. Grok never needed a nudge. GPT made more than eight images per run. Gemini worked almost in silence.</p>
