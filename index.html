@@ -52,8 +52,8 @@
     <p class="fig-sub">JSD from 0 (same mix of categories) to 1 (no overlap)</p>
     <div class="key"><span><i class="dot hollow"></i>Older models</span><span><i class="dot"></i>Newer models</span></div>
     <div id="chart-pairs"></div>
+    <figcaption>On average, JSD between models rises by 0.30, from 0.44 to 0.74.</figcaption>
   </figure>
-  <p>Some of that gap is noise, because even one model varies from run to run. So we split each model’s runs into two random halves, compute the JSD between them, and subtract it from the JSD between different models. The average across pairs nearly doubles, from <strong data-v="div-old"></strong> to <strong data-v="div-new"></strong>, a difference of <span data-v="div-diff"></span> (95% CI <span data-v="div-ci"></span>).</p>
 
   <h2>Alone, most models repeat themselves</h2>
   <p>Being different from others is not the same as being varied. Run the same model again, alone, and it often makes nearly the same thing. This is mode collapse, and in three of four families it is stronger in the newer model.</p>
@@ -139,7 +139,7 @@
     <li><strong>Pick one project per run.</strong> We keep the most substantial project, so a model that makes many small things does not look more varied. Notes written to coordinate with other agents are left out.</li>
     <li><strong>Embed.</strong> OpenAI’s text-embedding-3-large turns each project’s labels, title, and summary into 1,024 numbers. Distance is cosine distance.</li>
     <li><strong>Sort into genres.</strong> Sonnet built a fixed list of 88 genres in 10 categories from the labels, then assigned each label to one.</li>
-    <li><strong>Measure divergence.</strong> We use Jensen–Shannon divergence between genre mixes. To remove noise, we split each model’s runs in half and subtract the divergence between its halves. Intervals come from 2,000 bootstrap draws that keep groupmates together.</li>
+    <li><strong>Measure divergence.</strong> We use Jensen–Shannon divergence between genre mixes. To remove noise, we split each model’s runs in half and subtract the divergence between its halves. After that correction, the average rises from <span data-v="div-old"></span> to <span data-v="div-new"></span>, a difference of <span data-v="div-diff"></span> (95% CI <span data-v="div-ci"></span>). Intervals come from 2,000 bootstrap draws that keep groupmates together.</li>
     <li><strong>Measure distinctiveness.</strong> Between-model distance divided by same-model distance, minus one. We compare only runs with the same language, time, and group size, and never two groupmates. Intervals use 1,000 bootstrap draws.</li>
     <li><strong>Test it.</strong> Shuffling model names gives p = 0.003 in every setting, the smallest value 300 shuffles allow. Going from subject to task changes distinctiveness by −0.01 (95% CI −0.04 to 0.02), equivalent to no change within a margin of ±0.047 (a fifth of the free-time value). It is slightly higher with a subject than in free time (+0.06, 95% CI 0.02 to 0.10).</li>
     <li><strong>Check the other conditions.</strong> Prompt language changes what every newer model makes (p ≤ 0.035), but has little effect on how varied it is. Time matters least.</li>
