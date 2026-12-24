@@ -59,23 +59,24 @@ const PALETTE = MODELS.map((m) => css.getPropertyValue(`--${m.toLowerCase()}`).t
 const maps = {};
 
 // Callouts on the opening maps. `at` is the cluster's place in the data (0 to 1), `label` the text's place in the box.
+// `img` is a picture an agent made; areas without a good one get an `icon`.
 // `group` limits a callout to solo (0) or group (1) runs; `minor` ones are hidden on small screens.
 const CALLOUTS = {
   old: [
-    { text: "Text adventures", by: "All four models", at: [0.31, 0.12], label: [0.23, 0.07] },
-    { text: "Game of Life", by: "Grok, Gemini", at: [0.65, 0], label: [0.56, 0.07] },
-    { text: "Dashboards", by: "Gemini, Grok, Claude", at: [0.95, 0.47], label: [0.86, 0.19] },
-    { text: "Short stories", by: "Gemini, Claude", at: [0.1, 0.62], label: [0.12, 0.85] },
-    { text: "To-do apps and small tools", by: "GPT, Claude, Gemini", at: [0.5, 0.94], label: [0.42, 0.95], minor: true },
+    { text: "Text adventures", icon: "🐉", by: "All four models", at: [0.31, 0.12], label: [0.23, 0.07] },
+    { text: "Game of Life", icon: "👾", by: "Grok, Gemini", at: [0.65, 0], label: [0.56, 0.07] },
+    { text: "Dashboards", icon: "📊", by: "Gemini, Grok, Claude", at: [0.95, 0.47], label: [0.86, 0.17] },
+    { text: "Short stories", icon: "📖", by: "Gemini, Claude", at: [0.1, 0.62], label: [0.12, 0.85] },
+    { text: "To-do apps and small tools", icon: "✅", by: "GPT, Claude, Gemini", at: [0.5, 0.94], label: [0.42, 0.95], minor: true },
   ],
   new: [
     { text: "Harbors at night", by: "GPT", img: "gpt-2", at: [0.27, 0.25], label: [0.14, 0.12] },
     { text: "Black holes", by: "Gemini, alone", img: "gemini-1", at: [0.66, 0.02], label: [0.42, 0.12], group: 0 },
     { text: "Langton’s ants", by: "Claude, alone", img: "claude-1", at: [0.985, 0.58], label: [0.87, 0.12], bend: -0.12, group: 0 },
-    { text: "Strange attractors", by: "Grok, in groups", at: [0.7, 0.28], label: [0.775, 0.285], group: 1, minor: true },
-    { text: "Ambient music", by: "Gemini, in groups", at: [0.07, 0.79], label: [0.14, 0.82], group: 1 },
-    { text: "Shared poems", by: "Claude, in groups", at: [0.42, 0.91], label: [0.28, 0.93], group: 1 },
-    { text: "Tests of how alike they are", by: "Claude, in groups", at: [0.66, 0.99], label: [0.7, 0.955], group: 1, minor: true },
+    { text: "Strange attractors", icon: "🌀", by: "Grok, in groups", at: [0.7, 0.28], label: [0.79, 0.285], group: 1, minor: true },
+    { text: "Ambient music", icon: "🎵", by: "Gemini, in groups", at: [0.07, 0.79], label: [0.14, 0.82], group: 1 },
+    { text: "Shared poems", icon: "🪶", by: "Claude, in groups", at: [0.42, 0.91], label: [0.36, 0.95], group: 1 },
+    { text: "Tests of how alike they are", icon: "🪞", by: "Claude, in groups", at: [0.66, 0.99], label: [0.7, 0.955], group: 1, minor: true },
   ],
 };
 
@@ -100,7 +101,7 @@ function fillTip(tip, [, , model, group, , title, summary, media]) {
 
 function drawCallouts(layer, list, place, w, h) {
   layer.innerHTML = '<svg><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#000" stroke-width="1.8"/></marker></defs></svg>'
-    + list.map((c) => `<div class="callout">${c.img ? `<img src="img/${c.img}.webp" alt="" width="104" height="60">` : ""}<b>${c.text}</b><span>${c.by}</span></div>`).join("");
+    + list.map((c) => `<div class="callout">${c.img ? `<img src="img/${c.img}.webp" alt="" width="104" height="60">` : ""}${c.icon ? `<i>${c.icon}</i>` : ""}<b>${c.text}</b><span>${c.by}</span></div>`).join("");
   const svg = layer.firstChild;
   layer.querySelectorAll(".callout").forEach((el, i) => {
     const bw = el.offsetWidth / 2, bh = el.offsetHeight / 2;
@@ -128,7 +129,7 @@ function makeMap(box) {
   let at = [], radius = 4;
   map.draw = () => {
     const w = box.clientWidth, h = box.clientHeight, dpr = window.devicePixelRatio || 1, pad = 14, small = innerWidth <= 640;
-    const [top, bottom] = callouts.length ? (small ? [58, 62] : [112, 78]) : [pad, pad]; // room for the callouts
+    const [top, bottom] = callouts.length ? (small ? [78, 84] : [116, 100]) : [pad, pad]; // room for the callouts
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     at = pts.map((p) => [pad + ((p[0] - x0) / (x1 - x0)) * (w - 2 * pad), top + ((y1 - p[1]) / (y1 - y0)) * (h - top - bottom)]);
