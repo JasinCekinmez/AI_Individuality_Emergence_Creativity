@@ -88,7 +88,7 @@ const CALLOUTS = {
 };
 
 // Hover card: model, title, and on the opening maps a summary plus an image or a file from the run.
-function fillTip(tip, [, , model, group, , title, summary, media]) {
+function fillTip(tip, [, , model, group, title, summary, media]) {
   const add = (tag, text, cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
   const parts = [add("p", `${MODELS[model]} · ${group ? "in a group of four" : "alone"}`, "who"), add("b", title)];
   if (summary) parts.push(add("p", summary));
@@ -140,7 +140,7 @@ function makeMap(box) {
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     at = pts.map((p) => [pad + ((p[0] - x0) / (x1 - x0)) * (w - 2 * pad), top + ((y1 - p[1]) / (y1 - y0)) * (h - top - bottom)]);
-    radius = pts.length > 1000 ? 2.6 : w < 400 ? 3 : 4;
+    radius = w < 400 ? 3 : 4;
     for (const on of [false, true])
       for (const i of order) {
         if (map.show(pts[i]) !== on) continue;
@@ -222,7 +222,6 @@ for (const [m, d] of Object.entries(hivemind.free)) inline["h-" + m] = signed(d.
 document.querySelectorAll("[data-v]").forEach((el) => (el.textContent = inline[el.dataset.v]));
 
 document.querySelectorAll(".models-key").forEach((el) => (el.innerHTML = MODELS.map((m) => `<span style="--c:${color(m)}"><i class="dot"></i>${m}</span>`).join("")));
-$(".topics").innerHTML = ["all", ...MAPS.topics].map((t) => `<button type="button" data-topic="${t}" aria-pressed="${t === "all"}">${TOPICS[t] || "All"}</button>`).join("");
 document.querySelectorAll(".map").forEach(makeMap);
 
 drawPairs();
@@ -234,4 +233,3 @@ drawHabits("new");
 toggle("grid", drawSetup);
 toggle("gen", drawHabits);
 toggle("runs", (v) => ["old", "new"].forEach((n) => filterMap(n, (p) => v === "all" || p[3] === +v, v === "all" ? null : +v)));
-toggle("topic", (v) => filterMap("topic", (p) => v === "all" || MAPS.topics[p[4]] === v));
