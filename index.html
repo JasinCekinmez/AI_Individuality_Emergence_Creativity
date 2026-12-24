@@ -46,13 +46,18 @@
   </table></div>
 
   <h2>Models used to look alike</h2>
+  <p>We measure how different two models are with Jensen–Shannon divergence:</p>
+  <div class="eq"><math display="block"><mi>D</mi><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>g</mi></munder><mrow><mo>(</mo><msub><mi>a</mi><mi>g</mi></msub><mspace width="0.2em"/><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.2em"/><mfrac><msub><mi>a</mi><mi>g</mi></msub><msub><mi>m</mi><mi>g</mi></msub></mfrac><mo>+</mo><msub><mi>b</mi><mi>g</mi></msub><mspace width="0.2em"/><msub><mi>log</mi><mn>2</mn></msub><mspace width="0.2em"/><mfrac><msub><mi>b</mi><mi>g</mi></msub><msub><mi>m</mi><mi>g</mi></msub></mfrac><mo>)</mo></mrow></math></div>
+  <p>Here <math><msub><mi>a</mi><mi>g</mi></msub></math> and <math><msub><mi>b</mi><mi>g</mi></msub></math> are the shares of each model’s projects that fall in genre <math><mi>g</mi></math>, and <math><msub><mi>m</mi><mi>g</mi></msub></math> is the average of the two.</p>
   <figure class="fig">
     <p class="fig-title">How different are two models’ projects?</p>
     <p class="fig-sub">Genre divergence: 0 means the same mix, 1 means no overlap</p>
     <div class="key"><span><i class="dot hollow"></i>Older models</span><span><i class="dot"></i>Newer models</span></div>
     <div id="chart-pairs"></div>
   </figure>
-  <p>Some of that gap is noise, because even one model varies from run to run. So we subtract how much each model differs from itself. The remaining divergence nearly doubles, from <strong data-v="div-old"></strong> to <strong data-v="div-new"></strong>, a difference of <span data-v="div-diff"></span> (95% CI <span data-v="div-ci"></span>).</p>
+  <p>Some of that gap is noise, because even one model varies from run to run. So we split each model’s runs into two random halves, and subtract how much a model differs from itself:</p>
+  <div class="eq"><math display="block"><msub><mi>D</mi><mtext>corrected</mtext></msub><mo>=</mo><munder><mi>mean</mi><mrow><mi>A</mi><mo>≠</mo><mi>B</mi></mrow></munder><mspace width="0.25em"/><mi>D</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>−</mo><munder><mi>mean</mi><mrow><mi>A</mi></mrow></munder><mspace width="0.25em"/><mi>D</mi><mo stretchy="false">(</mo><msub><mi>A</mi><mn>1</mn></msub><mo>,</mo><msub><mi>A</mi><mn>2</mn></msub><mo stretchy="false">)</mo></math></div>
+  <p>The first term compares halves of different models. The second compares the two halves of the same model. The corrected divergence nearly doubles, from <strong data-v="div-old"></strong> to <strong data-v="div-new"></strong>, a difference of <span data-v="div-diff"></span> (95% CI <span data-v="div-ci"></span>).</p>
 
   <h2>Alone, most models repeat themselves</h2>
   <p>Being different from others is not the same as being varied. Run the same model again, alone, and it often makes nearly the same thing. This is mode collapse, and in three of four families it is stronger in the newer model.</p>
