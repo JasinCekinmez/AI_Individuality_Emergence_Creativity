@@ -89,6 +89,10 @@ th { white-space: nowrap; }
 #tip pre { margin: 0; font: 10px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 #tip img { display: block; width: 100%; height: 170px; object-fit: contain; background: #f3f5f7; margin-bottom: 10px; border-radius: 2px; }
 
+#chart-pairs .line { background: linear-gradient(90deg, var(--c), var(--c2)); }
+#chart-pairs .dot { border-color: transparent; background: linear-gradient(90deg, var(--c) 50%, var(--c2) 50%) border-box; }
+#chart-pairs .hollow { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, var(--c) 50%, var(--c2) 50%) border-box; }
+
 /* Three charts side by side. Rows are taller in the four-row charts so all three end level. */
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
 @media (min-width: 901px) {

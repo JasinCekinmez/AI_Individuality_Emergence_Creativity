@@ -20,7 +20,10 @@ const signed = (n) => (n < 0 ? "−" : "+") + String(n).replace("-", "");
 function drawPairs() {
   const rows = [...RESULTS.pairs].sort((p, q) => q.new - q.old - (p.new - p.old));
   $("#chart-pairs").innerHTML = rows
-    .map((p) => dumbbell(p.pair.replace(" vs ", " & "), p.old, p.new, [0.2, 1], 2, signed((p.new - p.old).toFixed(2)), "var(--ink)"))
+    .map((p) => {
+      const [m, n] = p.pair.split(" vs "); // each dot and line carries both models' colors
+      return dumbbell(`${m} & ${n}`, p.old, p.new, [0.2, 1], 2, signed((p.new - p.old).toFixed(2)), `${color(m)};--c2:${color(n)}`);
+    })
     .join("");
 }
 
