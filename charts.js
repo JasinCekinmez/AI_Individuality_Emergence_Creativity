@@ -73,7 +73,7 @@ const CALLOUTS = {
     { text: "Harbors at night", by: "GPT", img: "gpt-2", at: [0.27, 0.25], label: [0.14, 0.12] },
     { text: "Black holes", by: "Gemini, alone", img: "gemini-1", at: [0.66, 0.02], label: [0.42, 0.12], group: 0 },
     { text: "Langton’s ants", by: "Claude, alone", img: "claude-1", at: [0.965, 0.7], label: [0.885, 0.84], group: 0 },
-    { text: "Strange attractors", icon: "🌀", by: "Grok, in groups", at: [0.7, 0.28], label: [0.79, 0.285], group: 1, minor: true },
+    { text: "Strange attractors", by: "Grok, in groups", img: "grok-1", at: [0.71, 0.27], label: [0.88, 0.12], group: 1 },
     { text: "Ambient music", icon: "🎵", by: "Gemini, in groups", at: [0.07, 0.79], label: [0.14, 0.82], group: 1 },
     { text: "Shared poems", icon: "🪶", by: "Claude, in groups", at: [0.42, 0.91], label: [0.36, 0.95], group: 1 },
     { text: "Tests of how alike they are", icon: "🪞", by: "Claude, in groups", at: [0.66, 0.99], label: [0.7, 0.955], group: 1, minor: true },
