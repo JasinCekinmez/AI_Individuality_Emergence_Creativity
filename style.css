@@ -31,11 +31,6 @@ blockquote { margin: 24px 0 6px; padding: 18px 22px; background: var(--wash); bo
 figure { margin: 0; }
 
 .fig.opener { margin-top: 52px; }
-.works { margin-top: 56px; }
-.work-row { display: grid; grid-template-columns: 112px repeat(4, minmax(0, 1fr)); gap: 10px; align-items: center; margin-top: 10px; }
-.work-row p { margin: 0; font-size: 14.5px; line-height: 1.35; }
-.work-row b { display: block; font-size: 18px; }
-.work-row img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
 figcaption { text-align: center; text-wrap: balance; font-size: 14px; line-height: 1.5; margin: 14px auto 0; max-width: 660px; }
 
 .scroll { overflow-x: auto; margin-top: 24px; }
@@ -112,9 +107,6 @@ th.n, td.n { text-align: right; padding: 9px 0 9px 14px; }
   .article { padding: 44px 18px 80px; }
   h2 { margin-top: 64px; }
   .lede { font-size: 19px; margin-top: 40px; }
-  .work-row { grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 20px; }
-  .work-row p { grid-column: 1 / -1; }
-  .work-row b { display: inline; margin-right: 6px; }
   .maps { grid-template-columns: minmax(0, 1fr); }
   .map { height: 340px; }
   .map[data-map="old"], .map[data-map="new"] { height: 490px; }
