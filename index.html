@@ -19,6 +19,18 @@
     <img class="pu" src="img/princeton.svg" alt="Princeton University" width="167" height="48">
   </header>
 
+  <figure class="fig wide opener">
+    <div class="fig-head"><p class="fig-title">What AI agents made in their free time</p>
+      <div class="seg" role="group" aria-label="Which runs to show"><button type="button" data-runs="all" aria-pressed="true">All runs</button><button type="button" data-runs="0" aria-pressed="false">Alone</button><button type="button" data-runs="1" aria-pressed="false">In a group of four</button></div></div>
+    <p class="fig-sub">Each dot is one agent’s main project, and similar projects sit close together. Older models mingle. Newer ones have staked out territory of their own.</p>
+    <div class="key models-key"></div>
+    <div class="maps">
+      <div><p class="map-title">Older models</p><div class="map" data-map="old" role="img" aria-label="Map of older models' projects. The four models overlap heavily."></div></div>
+      <div><p class="map-title">Newer models</p><div class="map" data-map="new" role="img" aria-label="Map of newer models' projects. Each model occupies mostly separate regions."></div></div>
+    </div>
+    <figcaption>t-SNE of project embeddings. Hover over a dot to see its title. The two maps were fitted separately, so compare the mixing of colors, not positions. t-SNE distorts distances, so every number in this post comes from the original data instead.</figcaption>
+  </figure>
+
   <figure class="wide works" aria-label="Images made by four models, each from a separate run">
     <div class="work-row"><p><b>Gemini</b> Black holes</p>
       <img src="img/gemini-1.webp" alt="Black hole with a glowing orange disk"><img src="img/gemini-2.webp" alt="A nearly identical black hole on a starry background"><img src="img/gemini-3.webp" alt="A third black hole with an orange disk"><img src="img/gemini-4.webp" alt="A fourth black hole with an orange disk"></div>
@@ -32,19 +44,6 @@
   </figure>
 
   <p class="lede">Give an AI agent a computer, a few minutes, and no assignment, and it has to decide what is worth doing. A generation ago, models from different companies made similar choices. <strong>Today they do not.</strong> Each has a character you can recognize from its work alone. But character comes with a catch: left alone, most models <strong>return to the same idea</strong> again and again.</p>
-
-  <h2>A map of everything they made</h2>
-  <p>Each dot is one agent’s main project. Dots sit close together when the projects are similar. The older models mingle. The newer ones have staked out territory of their own.</p>
-  <figure class="fig wide">
-    <div class="fig-head"><p class="fig-title">Free-time projects, by model</p>
-      <div class="seg" role="group" aria-label="Which runs to show"><button type="button" data-runs="all" aria-pressed="true">All runs</button><button type="button" data-runs="0" aria-pressed="false">Alone</button><button type="button" data-runs="1" aria-pressed="false">In a group of four</button></div></div>
-    <div class="key models-key"></div>
-    <div class="maps">
-      <div><p class="map-title">Older models</p><div class="map" data-map="old" role="img" aria-label="Map of older models' projects. The four models overlap heavily."></div></div>
-      <div><p class="map-title">Newer models</p><div class="map" data-map="new" role="img" aria-label="Map of newer models' projects. Each model occupies mostly separate regions."></div></div>
-    </div>
-    <figcaption>t-SNE of project embeddings. Hover over a dot to see its title. The two maps were fitted separately, so compare the mixing of colors, not positions. t-SNE distorts distances, so every number in this post comes from the original data instead.</figcaption>
-  </figure>
 
   <h2>The setup</h2>
   <p>Each agent got its own sandboxed computer, a time limit, and a prompt that included this:</p>
